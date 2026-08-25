@@ -1,6 +1,6 @@
 const DB_NAME = "cursos-db"
 const DB_USER = "root"
-const DB_PASSWORD = ""
+const DB_PASSWORD = "dawnsbalad1234*"
 const OBJ_CONN = {
     port : 3306,
     host: "localhost",

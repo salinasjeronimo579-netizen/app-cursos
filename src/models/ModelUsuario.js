@@ -1,7 +1,7 @@
 import { DataTypes } from "sequelize";
-import conn from "../config/database";
+import conn from "../config/database.js";
 
-const ModelUsuario = Sequelize.define('Usuario',{
+const ModelUsuario = conn.define('Usuario',{
     id:{type:DataTypes.INTEGER, primaryKey: true, autoIncrement:true},
     nombre: {type: DataTypes.STRING, allowNull: false},
     email: {type:DataTypes.STRING, allowNull: false, unique:true}
