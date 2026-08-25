@@ -1,33 +1,20 @@
 import express from 'express';
-import { conn } from './src/config/database.js';
+import conn from './src/config/database.js';
 import './src/models/relaciones.js';
-import { ModelUsuario, ModelCurso } from './src/models/relaciones.js';
-import { PORT_SERVER } from './src/config/credentials.js';
+import usuarioRoutes from './src/routes/UsuarioRoutes.js';
 
 const app = express();
-
 app.use(express.json());
-
-
+app.use('/api/usuarios', usuarioRoutes);
+const PORT = 3000;
 conn.authenticate()
 .then(() => {
-return conn.sync({ force: true });
+return conn.sync();
+})
+.then(() => {
+app.listen(PORT, () => {
 
-})
-.then(() => {
-let usuarioTest;
-return ModelUsuario.create({ nombre: 'Juan Perez', email: 'juan@test.com' })
-.then((nuevoUsuario) => {
-usuarioTest = nuevoUsuario;
-return ModelCurso.create({ titulo: 'Node.js desde cero', descripcion: 'Curso backend' });
-})
-.then((nuevoCurso) => {
-return usuarioTest.addCurso(nuevoCurso);
-});
-})
-.then(() => {
-app.listen(PORT_SERVER, () => {
-console.log(`Servidor corriendo en http://localhost:${PORT_SERVER}`);
+console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
 })
 .catch((error) => {
